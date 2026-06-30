@@ -1,0 +1,1302 @@
+/* ===================================================
+   QUIZ GAME - STYLE.CSS
+   PART 1
+=================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    width:100%;
+
+    height:100vh;
+
+    overflow:hidden;
+
+    color:#fff;
+
+    position:relative;
+
+}
+
+/* =============================
+BACKGROUND
+============================= */
+
+.background{
+
+    position:fixed;
+
+    inset:0;
+
+    background:url("img/nen.gif") center center/cover no-repeat;
+
+    z-index:-4;
+
+    animation:bgZoom 18s ease-in-out infinite alternate;
+
+}
+
+.overlay{
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:-3;
+
+    background:
+
+    linear-gradient(
+
+        rgba(5,20,5,.35),
+
+        rgba(5,25,10,.55)
+
+    );
+
+    backdrop-filter:blur(2px);
+
+}
+
+/* vignette */
+
+body::after{
+
+content:"";
+
+position:fixed;
+
+inset:0;
+
+pointer-events:none;
+
+background:
+
+radial-gradient(circle,transparent 35%,rgba(0,0,0,.45));
+
+z-index:-2;
+
+}
+
+/* light */
+
+body::before{
+
+content:"";
+
+position:fixed;
+
+left:-20%;
+
+top:-20%;
+
+width:60%;
+
+height:60%;
+
+background:
+
+radial-gradient(
+
+rgba(255,255,255,.15),
+
+transparent 70%
+
+);
+
+filter:blur(60px);
+
+animation:lightMove 10s infinite alternate;
+
+z-index:-1;
+
+}
+
+@keyframes lightMove{
+
+from{
+
+transform:translate(-40px,-20px);
+
+}
+
+to{
+
+transform:translate(80px,40px);
+
+}
+
+}
+
+@keyframes bgZoom{
+
+0%{
+
+transform:scale(1);
+
+}
+
+100%{
+
+transform:scale(1.08);
+
+}
+
+}
+
+/* =============================
+CONTAINER
+============================= */
+
+.container{
+
+width:min(1100px,95%);
+
+margin:auto;
+
+height:100vh;
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+align-items:center;
+
+padding:20px;
+
+}
+
+/* =============================
+TITLE
+============================= */
+
+.top{
+
+text-align:center;
+
+margin-bottom:30px;
+
+animation:fadeDown 1s;
+
+}
+
+.top h1{
+
+font-size:54px;
+
+font-weight:800;
+
+letter-spacing:2px;
+
+text-shadow:
+
+0 5px 20px rgba(0,0,0,.65),
+
+0 0 25px rgba(100,255,100,.25);
+
+}
+
+.top p{
+
+margin-top:10px;
+
+font-size:24px;
+
+font-weight:500;
+
+color:#ddffd8;
+
+text-shadow:
+
+0 2px 10px rgba(0,0,0,.5);
+
+}
+
+@keyframes fadeDown{
+
+from{
+
+opacity:0;
+
+transform:translateY(-60px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:none;
+
+}
+
+}
+
+/* =============================
+PROGRESS
+============================= */
+
+.progress{
+
+width:100%;
+
+height:20px;
+
+background:
+
+rgba(255,255,255,.18);
+
+border-radius:100px;
+
+overflow:hidden;
+
+margin-bottom:35px;
+
+box-shadow:
+
+inset 0 0 12px rgba(0,0,0,.4),
+
+0 6px 15px rgba(0,0,0,.25);
+
+}
+
+#progressBar{
+
+width:0%;
+
+height:100%;
+
+border-radius:100px;
+
+background:
+
+linear-gradient(
+
+90deg,
+
+#48d64e,
+
+#82ff66,
+
+#d5ff7d
+
+);
+
+box-shadow:
+
+0 0 25px #80ff80,
+
+0 0 45px #80ff80;
+
+transition:.5s;
+
+}
+
+/* =============================
+QUIZ CARD
+============================= */
+
+.quiz-card{
+
+width:100%;
+
+padding:40px;
+
+border-radius:30px;
+
+background:
+
+rgba(10,55,15,.55);
+
+border:
+
+1px solid rgba(255,255,255,.18);
+
+backdrop-filter:blur(16px);
+
+-webkit-backdrop-filter:blur(16px);
+
+box-shadow:
+
+0 25px 60px rgba(0,0,0,.45),
+
+inset 0 1px 0 rgba(255,255,255,.12);
+
+animation:cardShow .8s;
+
+}
+
+@keyframes cardShow{
+
+from{
+
+opacity:0;
+
+transform:
+
+translateY(50px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:none;
+
+}
+
+}
+
+/* =============================
+QUESTION
+============================= */
+
+.question-number{
+
+font-size:22px;
+
+font-weight:600;
+
+color:#d8ffd2;
+
+margin-bottom:20px;
+
+}
+
+#question{
+
+font-size:38px;
+
+font-weight:700;
+
+line-height:1.5;
+
+margin-bottom:35px;
+
+text-shadow:
+
+0 3px 10px rgba(0,0,0,.65);
+
+}
+
+/* ===================================================
+   ANSWERS
+=================================================== */
+
+.answers{
+
+    display:grid;
+
+    grid-template-columns:1fr;
+
+    gap:20px;
+
+}
+
+.answer{
+
+    position:relative;
+
+    overflow:hidden;
+
+    width:100%;
+
+    padding:20px 25px;
+
+    border:none;
+
+    outline:none;
+
+    border-radius:18px;
+
+    cursor:pointer;
+
+    font-size:22px;
+
+    font-weight:600;
+
+    color:white;
+
+    text-align:left;
+
+    background:rgba(255,255,255,.12);
+
+    border:1px solid rgba(255,255,255,.12);
+
+    backdrop-filter:blur(10px);
+
+    transition:.35s;
+
+    box-shadow:
+
+    0 10px 20px rgba(0,0,0,.25);
+
+}
+
+/* hiệu ứng ánh sáng chạy */
+
+.answer::before{
+
+content:"";
+
+position:absolute;
+
+top:0;
+
+left:-130%;
+
+width:60%;
+
+height:100%;
+
+background:
+
+linear-gradient(
+
+90deg,
+
+transparent,
+
+rgba(255,255,255,.35),
+
+transparent
+
+);
+
+transform:skewX(-25deg);
+
+transition:.6s;
+
+}
+
+.answer:hover::before{
+
+left:150%;
+
+}
+
+.answer:hover{
+
+transform:
+
+translateY(-5px)
+
+scale(1.02);
+
+background:
+
+linear-gradient(
+
+90deg,
+
+rgba(82,180,80,.85),
+
+rgba(102,255,140,.85)
+
+);
+
+box-shadow:
+
+0 0 30px rgba(100,255,120,.55);
+
+}
+
+/* nhấn */
+
+.answer:active{
+
+transform:scale(.97);
+
+}
+
+/* =============================
+ĐÚNG
+============================= */
+
+.answer.correct{
+
+background:
+
+linear-gradient(
+
+90deg,
+
+#00b894,
+
+#55efc4
+
+)!important;
+
+box-shadow:
+
+0 0 25px #55efc4;
+
+animation:correct .5s;
+
+}
+
+@keyframes correct{
+
+0%{
+
+transform:scale(.8);
+
+}
+
+60%{
+
+transform:scale(1.05);
+
+}
+
+100%{
+
+transform:scale(1);
+
+}
+
+}
+
+/* =============================
+SAI
+============================= */
+
+.answer.wrong{
+
+background:
+
+linear-gradient(
+
+90deg,
+
+#ff416c,
+
+#ff4b2b
+
+)!important;
+
+box-shadow:
+
+0 0 20px rgba(255,0,0,.5);
+
+animation:shake .4s;
+
+}
+
+@keyframes shake{
+
+20%{
+
+transform:translateX(-8px);
+
+}
+
+40%{
+
+transform:translateX(8px);
+
+}
+
+60%{
+
+transform:translateX(-8px);
+
+}
+
+80%{
+
+transform:translateX(8px);
+
+}
+
+}
+
+/* =============================
+SCORE
+============================= */
+
+.score{
+
+margin-top:30px;
+
+font-size:34px;
+
+font-weight:700;
+
+letter-spacing:1px;
+
+text-shadow:
+
+0 0 15px rgba(0,255,120,.45);
+
+}
+
+/* ===================================================
+POPUP
+=================================================== */
+
+.popup{
+
+position:fixed;
+
+inset:0;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+background:rgba(0,0,0,.75);
+
+backdrop-filter:blur(8px);
+
+z-index:999;
+
+}
+
+.hidden{
+
+display:none;
+
+}
+
+.popup-content{
+
+width:700px;
+
+max-width:90vw;
+
+max-height:85vh;
+
+overflow:auto;
+
+padding:25px;
+
+border-radius:25px;
+
+
+background:
+
+rgba(18,60,20,.92);
+
+border:
+
+1px solid rgba(255,255,255,.15);
+
+backdrop-filter:blur(20px);
+
+box-shadow:
+
+0 30px 60px rgba(0,0,0,.55);
+
+animation:popupShow .45s;
+
+}
+
+.popup-content h2{
+
+text-align:center;
+
+font-size:36px;
+
+margin-bottom:30px;
+
+color:#fff;
+
+text-shadow:
+
+0 0 15px rgba(100,255,100,.35);
+
+}
+
+@keyframes popupShow{
+
+0%{
+
+opacity:0;
+
+transform:
+
+scale(.5)
+
+rotate(-5deg);
+
+}
+
+100%{
+
+opacity:1;
+
+transform:
+
+scale(1)
+
+rotate(0);
+
+}
+
+}
+
+/* ===================================================
+GIFT GRID
+=================================================== */
+
+.gift-grid{
+
+display:grid;
+
+grid-template-columns:repeat(2,220px);
+
+justify-content:center;
+
+gap:20px;
+
+}
+
+.gift{
+
+width:220px;
+
+height:auto;
+
+margin:auto;
+
+transition:.35s;
+
+cursor:pointer;
+padding:20px;
+
+}
+
+.gift:hover{
+
+transform:
+
+translateY(-8px)
+
+scale(1.05);
+
+filter:
+
+drop-shadow(0 0 20px #7cff74);
+
+}
+
+.gift:active{
+
+transform:scale(.95);
+
+}
+
+/* đã chọn */
+.gift.used{
+
+filter:
+
+grayscale(100%)
+
+brightness(.35);
+
+opacity:.45;
+
+pointer-events:none;
+
+}
+
+/* ===================================================
+   STYLE.CSS - PART 3
+   EFFECT + RESPONSIVE
+=================================================== */
+
+/* =============================
+Glow chạy quanh card
+============================= */
+
+.quiz-card{
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.quiz-card::before{
+
+    content:"";
+
+    position:absolute;
+
+    width:180%;
+
+    height:180%;
+
+    background:
+
+    conic-gradient(
+
+        transparent,
+
+        rgba(120,255,120,.18),
+
+        transparent,
+
+        rgba(120,255,120,.18),
+
+        transparent
+
+    );
+
+    animation:borderRotate 10s linear infinite;
+
+    top:-40%;
+
+    left:-40%;
+
+}
+
+.quiz-card::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:2px;
+
+    border-radius:28px;
+
+    background:rgba(10,55,15,.88);
+
+    backdrop-filter:blur(18px);
+
+    z-index:0;
+
+}
+
+.quiz-card>*{
+
+    position:relative;
+
+    z-index:2;
+
+}
+
+@keyframes borderRotate{
+
+from{
+
+transform:rotate(0deg);
+
+}
+
+to{
+
+transform:rotate(360deg);
+
+}
+
+}
+
+/* =============================
+Nút đáp án nhấp nháy nhẹ
+============================= */
+
+.answer{
+
+animation:floatButton 4s ease-in-out infinite;
+
+}
+
+.answer:nth-child(2){
+
+animation-delay:.2s;
+
+}
+
+.answer:nth-child(3){
+
+animation-delay:.4s;
+
+}
+
+.answer:nth-child(4){
+
+animation-delay:.6s;
+
+}
+
+@keyframes floatButton{
+
+0%,100%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-2px);
+
+}
+
+}
+
+/* =============================
+Gift rung nhẹ
+============================= */
+
+.gift{
+
+animation:giftFloat 2.5s ease-in-out infinite;
+
+}
+
+.gift:nth-child(2){
+
+animation-delay:.3s;
+
+}
+
+.gift:nth-child(3){
+
+animation-delay:.6s;
+
+}
+
+.gift:nth-child(4){
+
+animation-delay:.9s;
+
+}
+
+@keyframes giftFloat{
+
+0%,100%{
+
+transform:translateY(0);
+
+}
+
+50%{
+
+transform:translateY(-10px);
+
+}
+
+}
+
+/* =============================
+Glass
+============================= */
+
+.popup-content{
+
+border:
+
+1px solid rgba(255,255,255,.2);
+
+background:
+
+linear-gradient(
+
+180deg,
+
+rgba(20,70,20,.96),
+
+rgba(10,40,10,.92)
+
+);
+
+}
+
+/* =============================
+Scrollbar
+============================= */
+
+::-webkit-scrollbar{
+
+width:8px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+background:#66ff66;
+
+border-radius:50px;
+
+}
+
+/* =============================
+Selection
+============================= */
+
+::selection{
+
+background:#6dff6d;
+
+color:black;
+
+}
+
+/* =============================
+Animation xuất hiện
+============================= */
+
+.fadeIn{
+
+animation:fadeIn .5s;
+
+}
+
+@keyframes fadeIn{
+
+from{
+
+opacity:0;
+
+transform:translateY(20px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:none;
+
+}
+
+}
+
+/* =============================
+Responsive Tablet
+============================= */
+
+@media(max-width:900px){
+
+.top h1{
+
+font-size:40px;
+
+}
+
+#question{
+
+font-size:30px;
+
+}
+
+.answer{
+
+font-size:20px;
+
+}
+
+.popup-content{
+
+padding:25px;
+
+}
+
+}
+
+/* =============================
+Mobile
+============================= */
+
+@media(max-width:650px){
+
+.container{
+
+padding:15px;
+
+}
+
+.top h1{
+
+font-size:30px;
+
+}
+
+.top p{
+
+font-size:18px;
+
+}
+
+.quiz-card{
+
+padding:25px;
+
+}
+
+.question-number{
+
+font-size:18px;
+
+}
+
+#question{
+
+font-size:22px;
+
+}
+
+.answer{
+
+padding:16px;
+
+font-size:17px;
+
+}
+
+.score{
+
+font-size:24px;
+
+}
+
+.gift-grid{
+
+grid-template-columns:1fr;
+
+gap:20px;
+
+}
+
+.popup-content h2{
+
+font-size:28px;
+
+margin-bottom:20px;
+
+}
+}
+
+/* =============================
+Glow text
+============================= */
+
+.top h1{
+
+animation:titleGlow 2s infinite alternate;
+
+}
+
+@keyframes titleGlow{
+
+from{
+
+text-shadow:
+
+0 0 10px rgba(255,255,255,.3),
+
+0 0 20px rgba(120,255,120,.3);
+
+}
+
+to{
+
+text-shadow:
+
+0 0 20px rgba(255,255,255,.6),
+
+0 0 40px rgba(120,255,120,.6);
+
+}
+
+}
+
+/* =============================
+Progress Shine
+============================= */
+
+#progressBar{
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+#progressBar::after{
+
+content:"";
+
+position:absolute;
+
+left:-40%;
+
+top:0;
+
+width:35%;
+
+height:100%;
+
+background:
+
+linear-gradient(
+
+90deg,
+
+transparent,
+
+rgba(255,255,255,.55),
+
+transparent
+
+);
+
+animation:shine 2s infinite;
+
+}
+
+@keyframes shine{
+
+from{
+
+left:-40%;
+
+}
+
+to{
+
+left:120%;
+
+}
+
+}
+
+/* =============================
+Hover card
+============================= */
+
+.quiz-card:hover{
+
+transform:translateY(-3px);
+
+transition:.4s;
+
+box-shadow:
+
+0 35px 70px rgba(0,0,0,.45);
+
+}
+

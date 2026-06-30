@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Quiz Đường lối đổi mới</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link
+href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<div class="background"></div>
+
+<div class="container">
+
+<div class="top">
+
+<h1>🌿 THỬ THÁCH KIẾN THỨC 🌿</h1>
+
+<p>Đường lối đổi mới của Đảng</p>
+
+</div>
+
+<div class="progress">
+
+<div id="progressBar"></div>
+
+</div>
+
+<div class="quiz-card">
+
+<div class="question-number">
+
+Câu <span id="currentQuestion">1</span>/<span id="totalQuestion">10</span>
+
+</div>
+
+<h2 id="question">
+
+Đây là câu hỏi
+
+</h2>
+
+<div class="answers" id="answers">
+
+<button class="answer">A</button>
+
+<button class="answer">B</button>
+
+<button class="answer">C</button>
+
+<button class="answer">D</button>
+
+</div>
+
+</div>
+
+<div class="score">
+
+Điểm:
+
+<span id="score">
+
+0
+
+</span>
+
+</div>
+
+</div>
+
+<!-- popup -->
+
+<div id="giftPopup" class="popup hidden">
+
+<div class="popup-content">
+
+<h2>
+
+🎁 Chọn một phần quà
+
+</h2>
+
+<div class="gift-grid">
+
+<img src="img/gift1.png" class="gift" data-id="0">
+
+<img src="img/gift2.png" class="gift" data-id="1">
+
+<img src="img/gift3.png" class="gift" data-id="2">
+
+<img src="img/gift4.png" class="gift" data-id="3">
+
+</div>
+
+</div>
+
+</div>
+
+<!-- âm thanh -->
+
+<audio id="correctSound" src="sounds/correct.mp3"></audio>
+
+<audio id="wrongSound" src="sounds/wrong.mp3"></audio>
+
+<audio id="giftSound" src="sounds/gift.mp3"></audio>
+
+<audio id="finishSound" src="sounds/finish.mp3"></audio>
+
+<script src="script.js"></script>
+
+</body>
+
+</html>
