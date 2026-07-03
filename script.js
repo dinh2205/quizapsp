@@ -16,6 +16,17 @@ correct:2
 },
 
 {
+question:"Đại hội đại biểu toàn quốc lần thứ VI (12/1986) của Đảng diễn ra trong bối cảnh như thế nào?",
+answers:[
+"Cuộc cách mạng khoa học - kỹ thuật đang phát triển mạnh, xu thế đối thoại trên thế giới đang dần thay thế xu thế đối đầu.",
+"Liên Xô và các nước xã hội chủ nghĩa đều tiến hành cải tổ sự nghiệp xây dựng chủ nghĩa xã hội.",
+"Việt Nam đang bị các đế quốc và thế lực thù địch bao vây, cấm vận và ở trong tình trạng khủng hoảng kinh tế - xã hội.",
+"Cả A, B và C."
+],
+correct:3
+},
+
+{
 question:"Đại hội VI (12/1986) của Đảng đã rút ra mấy bài học quý báu?",
 answers:[
 "3 bài học quý báu",
